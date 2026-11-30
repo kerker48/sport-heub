@@ -9,15 +9,14 @@ import homeRoutes from './routes/home.js';
 import tagsRoutes from './routes/tags.js';
 // import pagesRoutes from './routes/pages.js';       // Lucas
 // import athletesRoutes from './routes/athletes.js'; // Ryan
-// import sportsRoutes from './routes/sports.js';     // Kerouann
+import sportsRoutes from './routes/sports.js';     // Kerouann
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = 3000;
 
 app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.engine('hbs', engine({
@@ -35,7 +34,7 @@ app.use('/', homeRoutes);
 app.use('/tags', tagsRoutes);
 // app.use('/pages', pagesRoutes);
 // app.use('/athletes', athletesRoutes);
-// app.use('/sports', sportsRoutes);
+app.use('/sports', sportsRoutes);
 
 // Middleware 404
 app.use((req, res) => {

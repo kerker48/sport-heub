@@ -41,4 +41,40 @@ export const pagesData = [
     tags: ['Histoire', 'Compétitions', 'Records'],
     aLaUne: true,
   },
+
+  // ---------- Tennis, Natation (Kerouann) ----------
+  {
+    titre: 'Le Grand Chelem',
+    resume: 'Les quatre tournois les plus prestigieux du tennis.',
+    contenu:
+      "Le Grand Chelem regroupe quatre tournois : l'Open d'Australie (en janvier, sur dur), Roland-Garros (au printemps, sur terre battue), Wimbledon (en été, sur gazon) et l'US Open (à la fin de l'été, sur dur). " +
+      "Ce sont les seuls tournois où les matchs masculins se jouent en trois sets gagnants. " +
+      "Remporter les quatre la même année s'appelle réaliser le Grand Chelem calendaire.",
+    sport: 'Tennis',
+    tags: ['Compétitions', 'Histoire'],
+    aLaUne: false,
+  },
+  {
+    titre: "Le match le plus long de l'histoire",
+    resume: 'Isner contre Mahut, Wimbledon 2010 : 11 heures et 5 minutes de jeu.',
+    contenu:
+      "Au premier tour de Wimbledon 2010, l'Américain John Isner affronte le Français Nicolas Mahut. " +
+      "Le match dure 11 heures et 5 minutes, réparties sur trois jours. " +
+      "Le cinquième set se termine sur le score de 70 jeux à 68 en faveur d'Isner. " +
+      "Ce record a poussé les tournois du Grand Chelem à ajouter un jeu décisif dans la dernière manche.",
+    sport: 'Tennis',
+    tags: ['Records', 'Insolite'],
+    aLaUne: true,
+  },
+  {
+    titre: 'Les combinaisons interdites depuis 2010',
+    resume: 'Quand le maillot de bain faisait tomber les records du monde.',
+    contenu:
+      "En 2008 et 2009, des combinaisons intégrales en polyuréthane améliorent la flottaison et la glisse des nageurs. " +
+      "Des dizaines de records du monde tombent, notamment aux championnats du monde de Rome en 2009. " +
+      "La fédération internationale de natation les interdit à partir de 2010 : depuis, les maillots doivent être en tissu textile et ne pas couvrir tout le corps.",
+    sport: 'Natation',
+    tags: ['Matériel', 'Records', 'Insolite'],
+    aLaUne: false,
+  },
 ];

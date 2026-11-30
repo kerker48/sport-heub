@@ -30,6 +30,8 @@ npm start
 
 `npm run setup` crée la base de données (migrations) puis la remplit avec le seed. Il peut être relancé sans risque : si la base contient déjà des données, le seed ne fait rien.
 
+Le fichier `.npmrc` (`ignore-scripts=true`) empêche npm de recompiler `better-sqlite3` pendant `npm install` : la bibliothèque contient déjà sa version compilée pour Windows, macOS et Linux, et la recompilation échouerait sur une machine sans Python ni compilateur C++.
+
 URL de l'application une fois lancée : http://localhost:3000
 
 ## Comptes de test
@@ -42,7 +44,7 @@ L'application n'a pas de système de connexion.
 **Entité A :** Page. **Entité B :** Athlète.
 **Relations 1-N :** Sport → Pages (`pages.sport_id`), Sport → Athlètes (`athletes.sport_id`).
 **Relation N-N :** Page ↔ Tag, via la table `page_tags`.
-**Seed :** 6 sports, 8 tags, 12 pages (1 à 3 tags chacune), 12 athlètes ; 3 pages et 3 athlètes à la une. Fichiers : `src/db/seed.js` et `src/db/data/`.
+**Seed :** 6 sports, 8 tags, des pages (1 à 3 tags chacune) et des athlètes répartis sur tous les sports, dont certains à la une ; toutes les fiches du seed sont « vérifiées » et « officielles ». Fichiers : `src/db/seed.js` et `src/db/data/`. Le seed ne fait rien si la base contient déjà des sports (pas de doublons).
 **Ordre des listes :** alphabétique. Pages par titre, athlètes par nom puis prénom, sports et tags par nom.
 
 | Exigence | Où la vérifier |

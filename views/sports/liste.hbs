@@ -1,1 +1,15 @@
-{{!-- Liste des sports. À venir. --}}
+{{!-- Liste des sports, triée par nom (N3). Chaque sport mène à sa page (N2). Responsable : Kerouann. --}}
+<h1>Sports</h1>
+<p>Les sports servent de filtres fixes : chaque page et chaque athlète appartient à un sport.</p>
+
+<div class="grille" style="margin-top: 2rem;">
+  {{#each sports}}
+    <article class="carte">
+      <a href="/sports/{{id}}" class="carte-lien">
+        <h3 class="carte-titre">{{nom}}</h3>
+        <p class="carte-meta">Sport {{type}}</p>
+        <p class="carte-resume">{{description}}</p>
+      </a>
+    </article>
+  {{/each}}
+</div>

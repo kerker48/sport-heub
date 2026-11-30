@@ -1,1 +1,16 @@
-{{!-- Un sport et ses athlètes (F11). À venir. --}}
+{{!-- Un sport et ses athlètes (F11, relation 1-N Sport → Athlètes). Responsable : Kerouann. --}}
+<section style="margin-bottom: 2rem;">
+  <a href="/sports/{{sport.id}}">← {{sport.nom}}</a>
+  <h1>Athlètes : {{sport.nom}}</h1>
+</section>
+
+<h2>{{athletes.length}} athlète(s)</h2>
+{{#if athletes.length}}
+  <div class="grille" style="margin-top: 1rem;">
+    {{#each athletes}}
+      {{> carte-athlete athlete=this}}
+    {{/each}}
+  </div>
+{{else}}
+  <p>Aucun athlète pour ce sport pour le moment.</p>
+{{/if}}

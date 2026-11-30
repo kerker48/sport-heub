@@ -1,1 +1,18 @@
-{{!-- Un sport et ses pages (F11). À venir. --}}
+{{!-- Un sport et ses pages (F11, relation 1-N Sport → Pages). Responsable : Kerouann. --}}
+<section style="margin-bottom: 2rem;">
+  <a href="/sports">← Tous les sports</a>
+  <h1>{{sport.nom}}</h1>
+  <p>Sport {{sport.type}} — {{sport.description}}</p>
+  <p><a href="/sports/{{sport.id}}/athletes" class="btn">Voir les athlètes de ce sport</a></p>
+</section>
+
+<h2>Pages sur ce sport ({{pages.length}})</h2>
+{{#if pages.length}}
+  <div class="grille" style="margin-top: 1rem;">
+    {{#each pages}}
+      {{> carte-page page=this}}
+    {{/each}}
+  </div>
+{{else}}
+  <p>Aucune page sur ce sport pour le moment.</p>
+{{/if}}

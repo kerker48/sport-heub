@@ -48,4 +48,46 @@ export const athletesData = [
     sport: 'Cyclisme',
     aLaUne: false,
   },
+
+  // ---------- Tennis, Natation (Kerouann) ----------
+  {
+    nom: 'Nadal',
+    prenom: 'Rafael',
+    nationalite: 'Espagnole',
+    dateNaissance: '1986-06-03',
+    poste: 'Joueur de simple (gaucher)',
+    biographie:
+      "Né à Manacor, sur l'île de Majorque, Rafael Nadal est surnommé le « roi de la terre battue ». " +
+      "Il a remporté Roland-Garros à quatorze reprises, un record pour un même tournoi du Grand Chelem. " +
+      "Au total, il compte 22 titres du Grand Chelem en simple et une médaille d'or olympique en simple (Pékin 2008). " +
+      "Il a mis fin à sa carrière en novembre 2024.",
+    sport: 'Tennis',
+    aLaUne: false,
+  },
+  {
+    nom: 'Williams',
+    prenom: 'Serena',
+    nationalite: 'Américaine',
+    dateNaissance: '1981-09-26',
+    poste: 'Joueuse de simple et de double',
+    biographie:
+      "Née à Saginaw, dans le Michigan, Serena Williams a remporté 23 titres du Grand Chelem en simple, un record dans l'ère open. " +
+      "Elle a aussi gagné quatre médailles d'or olympiques, dont trois en double avec sa sœur Venus. " +
+      "Elle a pris sa retraite en 2022, après l'US Open.",
+    sport: 'Tennis',
+    aLaUne: false,
+  },
+  {
+    nom: 'Marchand',
+    prenom: 'Léon',
+    nationalite: 'Française',
+    dateNaissance: '2002-05-17',
+    poste: 'Quatre nages, brasse et papillon',
+    biographie:
+      "Né à Toulouse, Léon Marchand est le fils de deux nageurs olympiques. " +
+      "Aux Jeux olympiques de Paris 2024, il remporte quatre médailles d'or individuelles : 400 m quatre nages, 200 m papillon, 200 m brasse et 200 m quatre nages. " +
+      "Il gagne aussi une médaille de bronze avec le relais 4 x 100 m quatre nages.",
+    sport: 'Natation',
+    aLaUne: true,
+  },
 ];
