@@ -8,7 +8,7 @@ import * as helpers from './helpers.js';
 import homeRoutes from './routes/home.js';
 import tagsRoutes from './routes/tags.js';
 // import pagesRoutes from './routes/pages.js';       // Lucas
-// import athletesRoutes from './routes/athletes.js'; // Ryan
+import athletesRoutes from './routes/athletes.js'; // Ryan
 // import sportsRoutes from './routes/sports.js';     // Kerouann
 
 const __filename = fileURLToPath(import.meta.url);
@@ -34,7 +34,7 @@ app.set('views', path.join(__dirname, '..', 'views'));
 app.use('/', homeRoutes);
 app.use('/tags', tagsRoutes);
 // app.use('/pages', pagesRoutes);
-// app.use('/athletes', athletesRoutes);
+app.use('/athletes', athletesRoutes);
 // app.use('/sports', sportsRoutes);
 
 // Middleware 404
