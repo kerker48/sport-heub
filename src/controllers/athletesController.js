@@ -20,7 +20,7 @@ export function liste(req, res) {
     .orderBy(asc(athletes.nom), asc(athletes.prenom))
     .all();                           // .all() renvoie un tableau
 
-  res.render('athletes/liste', { athletes: lignes });
+  res.render('athletes/liste', { titre: 'Athlètes', athletes: lignes });
 }
 
 // GET /athletes/:id : fiche d'un athlète avec son sport (F8)
@@ -29,7 +29,7 @@ export function detail(req, res) {
 
   // /athletes/abc : l'id n'est pas un nombre → 400
   if (!Number.isInteger(id)) {
-    return res.status(400).render('erreurs/400');
+    return res.status(400).render('erreurs/400', { titre: 'Requête invalide' });
   }
 
   const athlete = db
@@ -41,10 +41,10 @@ export function detail(req, res) {
 
   // /athletes/9999 : aucun athlète avec cet id → 404
   if (!athlete) {
-    return res.status(404).render('erreurs/404');
+    return res.status(404).render('erreurs/404', { titre: 'Athlète introuvable', url: req.originalUrl });
   }
 
-  res.render('athletes/detail', { athlete });
+  res.render('athletes/detail', { titre: `${athlete.prenom} ${athlete.nom}`, athlete });
 }
 
 // ---------- Validation du formulaire ----------

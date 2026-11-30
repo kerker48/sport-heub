@@ -6,10 +6,10 @@
 <article class="fiche-athlete">
   <h1>{{athlete.prenom}} {{athlete.nom}}</h1>
 
-  {{!-- Badges : fiabilité, fiche officielle, à la une --}}
+  {{!-- Badges : fiabilité et fiche officielle (partials communs), à la une --}}
   <p>
-    <span class="badge badge-{{athlete.fiabilite}}">{{athlete.fiabilite}}</span>
-    {{#if athlete.officiel}}<span class="badge badge-officiel">Officiel</span>{{/if}}
+    {{> badge-fiabilite fiabilite=athlete.fiabilite}}
+    {{> badge-officielle officielle=athlete.officiel}}
     {{#if athlete.aLaUne}}<span class="badge badge-une">À la une</span>{{/if}}
   </p>
 

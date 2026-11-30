@@ -16,7 +16,7 @@
         — {{poste}}
         {{!-- N2 : le sport mène à la page du sport --}}
         (<a href="/sports/{{sportId}}">{{sportNom}}</a>)
-        <span class="badge badge-{{fiabilite}}">{{fiabilite}}</span>
+        {{> badge-fiabilite fiabilite=fiabilite}}
       </li>
     {{/each}}
   </ul>

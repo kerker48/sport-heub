@@ -1,5 +1,4 @@
-// Routes des athlètes : URL → fonctions de athletesController. Responsable : Ryan.
-// Routes des athlètes : associe chaque URL à une fonction du contrôleur.
+// Routes des athlètes : associe chaque URL à une fonction du contrôleur. Responsable : Ryan.
 // Ce fichier ne contient aucune logique, seulement des correspondances URL → fonction.
 import { Router } from 'express';
 import * as controller from '../controllers/athletesController.js';
