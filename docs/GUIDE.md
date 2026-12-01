@@ -95,8 +95,16 @@ Avec Express 5, une erreur dans une fonction `async` part toute seule vers le mi
 | `GET /sports/:id/athletes` | `sportsController.athletesDuSport` | Le sport et ses athlètes | F11 |
 | `GET /athletes` | `athletesController.liste` | Tous les athlètes, triés par nom puis prénom, avec leur sport (jointure) | F7 |
 | `GET /athletes/:id` | `athletesController.detail` | La fiche d'un athlète et son sport | F8 |
-| Création, modification, suppression, à la une des athlètes | Ryan | *En cours* | F6, F9, F10, F14 |
-| Tout le CRUD des pages, tags côté page, à la une | Lucas | *En cours* | F1 à F5, F12, F14 |
+| `GET /athletes/nouveau`, `POST /athletes` | `athletesController.nouveau` / `creer` | Formulaire vide, puis création (validation, 400 si invalide) | F6 |
+| `GET/POST /athletes/:id/modifier` | `formulaireModifier` / `modifier` | Formulaire prérempli, puis modification (`officiel` passe à `false`) | F9 |
+| `POST /athletes/:id/supprimer` | `athletesController.supprimer` | Suppression (404 si `changes` vaut 0) | F10 |
+| `POST /athletes/:id/une` | `athletesController.basculerUne` | Met ou retire de la une (`!aLaUne`) | F14 |
+| `GET /pages` | `pagesController.liste` | Toutes les pages, triées par titre, avec leur sport | F2 |
+| `GET /pages/nouvelle`, `POST /pages` | `formulaireCreation` / `creer` | Formulaire vide, puis création de la page et de ses tags (transaction) | F1, F12 |
+| `GET /pages/:id` | `pagesController.detail` | La page, son sport et ses tags (jointure sur `page_tags`) | F3, F12 |
+| `GET/POST /pages/:id/modifier` | `formulaireModification` / `modifier` | Formulaire prérempli (tags cochés), puis modification : les liens `page_tags` sont supprimés puis réinsérés | F4, F12 |
+| `POST /pages/:id/supprimer` | `pagesController.supprimer` | Suppression ; ses liens partent avec `ON DELETE CASCADE` | F5 |
+| `POST /pages/:id/une` | `pagesController.basculerUne` | Met ou retire de la une | F14 |
 
 **Le même schéma dans tous les contrôleurs de détail :**
 1. `const id = Number(req.params.id)` : l'id de l'URL est du texte, on le convertit en nombre.
@@ -126,4 +134,4 @@ Les deux fonctionnent avec `better-sqlite3`, et on les trouve toutes les deux da
 - **Formulaire invalide → status 400**, et on réaffiche le formulaire avec les messages d'erreur et ce que l'utilisateur avait tapé.
 - **Cases à cocher des tags** : une seule case cochée arrive en **chaîne**, plusieurs en **tableau**. Il faut toujours normaliser en tableau avant de l'utiliser.
 - **Validation côté serveur** même si le HTML a `required`, car `required` se contourne facilement. Sans validation, un champ vide ferait planter l'insertion (erreur 500, exigence N4).
-- **Tri (N3)** : `orderBy(asc(...))` dans chaque requête de liste.
+- **Tri (N3)** : `orderBy(alpha(...))` dans chaque requête de liste. SQLite trie par code de caractère (majuscules avant minuscules, accents après « z ») : la fonction SQL `alpha()`, déclarée dans `src/db/index.js`, compare le texte en minuscules et sans accents. Résultat : un vrai ordre alphabétique.

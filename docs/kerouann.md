@@ -46,6 +46,7 @@ On décrit les tables **en JavaScript** : Drizzle en déduit le SQL. Pour chaque
 - `new Database('sportheub.db')` ouvre le fichier de base (ou le crée). Le chemin est relatif au dossier d'où on lance la commande : toujours la racine du projet.
 - `sqlite.pragma('foreign_keys = ON')` : **SQLite n'applique pas les clés étrangères par défaut**. Sans cette ligne, le `ON DELETE CASCADE` ne ferait rien, et on pourrait créer une page avec un `sportId` qui n'existe pas.
 - `export const db = drizzle(sqlite)` : l'objet `db` que tous les contrôleurs importent pour faire leurs requêtes.
+- `sqlite.function('alpha', …)` déclare une fonction SQL maison qui met le texte en minuscules et retire les accents (`normalize('NFD')` sépare la lettre de son accent, puis on supprime les accents). `export const alpha = (colonne) => sql\`alpha(${colonne})\`` permet d'écrire `.orderBy(alpha(pages.titre))` dans les contrôleurs : sans elle, SQLite classerait « Tour » avant « basketball » et « Légendes » après « Les règles » (N3).
 
 ## 3. Les migrations
 
@@ -86,7 +87,7 @@ F11 demande une page par relation 1-N : nous en avons deux, donc deux pages.
 2. Si ce n'est pas un nombre entier (`/sports/abc`), on répond **400**.
 3. `const [sport] = await db.select().from(sports).where(eq(sports.id, id))` : `db.select()` renvoie toujours un **tableau**. Les crochets récupèrent son premier élément, ou `undefined` si le tableau est vide.
 4. Si `sport` est `undefined` (`/sports/9999`), on répond **404**.
-5. On cherche les pages dont `sportId` vaut cet id (`where(eq(pages.sportId, id))`), triées par titre (`orderBy(asc(pages.titre))`).
+5. On cherche les pages dont `sportId` vaut cet id (`where(eq(pages.sportId, id))`), triées par titre (`orderBy(alpha(pages.titre))`).
 6. `res.render('sports/detail', { sport, pages })` affiche la vue.
 
 **Pourquoi `return` devant `res.status(...)` ?** Pour arrêter la fonction. Sans lui, le code continuerait jusqu'au `res.render` final, et Express essaierait de répondre deux fois à la même requête (erreur « headers already sent »).
@@ -114,4 +115,5 @@ F11 demande une page par relation 1-N : nous en avons deux, donc deux pages.
 | `.all()`, `.run()` ou `await` ? | Dans la transaction synchrone de better-sqlite3 : `.all()` / `.run()` ; ailleurs : `await` |
 | Pourquoi `const [sport] = …` ? | `select()` renvoie un tableau ; on prend le premier élément, `undefined` s'il n'y en a pas |
 | `/sports/abc` ? `/sports/9999` ? | `abc` n'est pas un nombre → 400 ; `9999` n'existe pas → 404 |
-| Comment est triée la liste des athlètes d'un sport ? | `orderBy(asc(athletes.nom), asc(athletes.prenom))` : par nom, puis prénom (N3) |
+| Comment est triée la liste des athlètes d'un sport ? | `orderBy(alpha(athletes.nom), alpha(athletes.prenom))` : par nom, puis prénom (N3) |
+| Pourquoi `alpha()` et pas `asc()` ? | SQLite trie par code de caractère : majuscules avant minuscules, accents après « z ». `alpha()`, déclarée dans `db/index.js`, compare en minuscules et sans accents |
