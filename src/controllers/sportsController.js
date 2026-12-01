@@ -2,13 +2,13 @@
 // F11 : pour chaque relation 1-N, une page liste les éléments liés à un sport :
 //   /sports/:id          → les pages du sport     (relation Sport → Pages)
 //   /sports/:id/athletes → les athlètes du sport  (relation Sport → Athlètes)
-import { eq, asc } from 'drizzle-orm';
-import { db } from '../db/index.js';
+import { eq } from 'drizzle-orm';
+import { db, alpha } from '../db/index.js';
 import { sports, pages, athletes } from '../db/schema.js';
 
 // GET /sports : tous les sports, triés par nom (N3)
 export async function liste(req, res) {
-  const tousLesSports = await db.select().from(sports).orderBy(asc(sports.nom));
+  const tousLesSports = await db.select().from(sports).orderBy(alpha(sports.nom));
   res.render('sports/liste', { titre: 'Sports', sports: tousLesSports });
 }
 
@@ -36,7 +36,7 @@ export async function detail(req, res) {
     .select()
     .from(pages)
     .where(eq(pages.sportId, id))
-    .orderBy(asc(pages.titre));
+    .orderBy(alpha(pages.titre));
 
   res.render('sports/detail', { titre: sport.nom, sport, pages: pagesDuSport });
 }
@@ -60,7 +60,7 @@ export async function athletesDuSport(req, res) {
     .select()
     .from(athletes)
     .where(eq(athletes.sportId, id))
-    .orderBy(asc(athletes.nom), asc(athletes.prenom));
+    .orderBy(alpha(athletes.nom), alpha(athletes.prenom));
 
   res.render('sports/athletes', { titre: `Athlètes – ${sport.nom}`, sport, athletes: athletesDuSport });
 }

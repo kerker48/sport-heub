@@ -1,13 +1,13 @@
 // Contrôleur des tags (lecture seule : la liste des tags est fixe). Responsable : Shahine.
 // Pas besoin de try/catch : avec Express 5, une erreur dans une fonction async
 // part toute seule vers le middleware 500 de server.js.
-import { db } from '../db/index.js';
+import { db, alpha } from '../db/index.js';
 import { tags, pages, pageTags } from '../db/schema.js';
-import { eq, asc } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 
 // GET /tags : tous les tags, triés par nom (N3)
 export async function liste(req, res) {
-  const tousLesTags = await db.select().from(tags).orderBy(asc(tags.nom));
+  const tousLesTags = await db.select().from(tags).orderBy(alpha(tags.nom));
   res.render('tags/liste', { titre: 'Tags', tags: tousLesTags });
 }
 
@@ -41,7 +41,7 @@ export async function detail(req, res) {
     .from(pages)
     .innerJoin(pageTags, eq(pageTags.pageId, pages.id))
     .where(eq(pageTags.tagId, id))
-    .orderBy(asc(pages.titre));
+    .orderBy(alpha(pages.titre));
 
   res.render('tags/detail', { titre: tag.nom, tag, pages: pagesLiees });
 }

@@ -1,8 +1,8 @@
 // Contrôleur des pages : liste, détail, création, modification, suppression, à la une (F1-F5, F12, F14).
 // Responsable : Lucas.
-import { db } from '../db/index.js';
+import { db, alpha } from '../db/index.js';
 import { pages, sports, tags, pageTags } from '../db/schema.js';
-import { asc, eq } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 
 // Les 3 valeurs autorisées pour la fiabilité (valeur stockée en base + libellé affiché)
 const FIABILITES = [
@@ -27,7 +27,7 @@ export function liste(req, res) {
     })
     .from(pages)
     .innerJoin(sports, eq(pages.sportId, sports.id)) // relie chaque page à son sport
-    .orderBy(asc(pages.titre))                       // N3 : ordre alphabétique
+    .orderBy(alpha(pages.titre))                       // N3 : ordre alphabétique
     .all();                                          // .all() renvoie un tableau
 
   res.render('pages/liste', { titre: 'Pages', pages: lignes });
@@ -57,7 +57,7 @@ export function detail(req, res) {
     .from(pageTags)
     .innerJoin(tags, eq(pageTags.tagId, tags.id))
     .where(eq(pageTags.pageId, id))
-    .orderBy(asc(tags.nom))
+    .orderBy(alpha(tags.nom))
     .all();
 
   res.render('pages/detail', { titre: page.titre, page, sport, tags: tagsDeLaPage });
@@ -68,8 +68,8 @@ export function detail(req, res) {
 // Prépare les variables de formulaire.hbs ("selected" et "checked" sont calculés ici,
 // la vue n'a plus qu'à les afficher)
 function vueFormulaire(titre, action, valeurs, erreurs) {
-  const tousLesSports = db.select().from(sports).orderBy(asc(sports.nom)).all();
-  const tousLesTags = db.select().from(tags).orderBy(asc(tags.nom)).all();
+  const tousLesSports = db.select().from(sports).orderBy(alpha(sports.nom)).all();
+  const tousLesTags = db.select().from(tags).orderBy(alpha(tags.nom)).all();
   return {
     titre, action, valeurs, erreurs,
     fiabilites: FIABILITES.map((f) => ({ ...f, selected: f.valeur === valeurs.fiabilite })),

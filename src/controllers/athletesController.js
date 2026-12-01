@@ -1,7 +1,7 @@
 // Contrôleur des athlètes : liste, détail, création, modification, suppression, à la une
-import { db } from '../db/index.js';
+import { db, alpha } from '../db/index.js';
 import { athletes, sports } from '../db/schema.js';
-import { asc, eq, getTableColumns } from 'drizzle-orm';
+import { eq, getTableColumns } from 'drizzle-orm';
 
 // ---------- Petites fonctions utilitaires ----------
 
@@ -13,7 +13,7 @@ function lireId(req) {
 
 // Liste de tous les sports, triés par nom : sert au menu déroulant du formulaire
 function listeSports() {
-  return db.select().from(sports).orderBy(asc(sports.nom)).all();
+  return db.select().from(sports).orderBy(alpha(sports.nom)).all();
 }
 
 // Récupère un athlète par son id (undefined s'il n'existe pas)
@@ -63,7 +63,7 @@ export function liste(req, res) {
     })
     .from(athletes)
     .innerJoin(sports, eq(athletes.sportId, sports.id))  // relie chaque athlète à son sport
-    .orderBy(asc(athletes.nom), asc(athletes.prenom))
+    .orderBy(alpha(athletes.nom), alpha(athletes.prenom))
     .all();                           // .all() renvoie un tableau
 
   res.render('athletes/liste', { titre: 'Athlètes', athletes: lignes });
