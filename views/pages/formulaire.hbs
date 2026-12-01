@@ -1,1 +1,63 @@
-{{!-- Formulaire création / modification d'une page, cases à cocher des tags (F1, F4, F12). Responsable : Lucas. --}}
+{{!--
+  Formulaire partagé : création (F1) et modification (F4).
+  Données attendues (préparées par vueFormulaire() dans pagesController.js) :
+    titre      = titre de la page (« Créer une page » ou « Modifier la page »)
+    action     = adresse où le formulaire envoie ses données (/pages ou /pages/3/modifier)
+    valeurs    = contenu à pré-remplir (vide en création, la page en modification,
+                 la saisie de l'utilisateur après une erreur)
+    erreurs    = tableau de messages (vide si la validation a réussi)
+    fiabilites = [{ valeur, libelle, selected }]
+    sports     = [{ id, nom, selected }]
+    tags       = [{ id, nom, checked }]
+  Différence avec le formulaire des athlètes : "selected" et "checked" sont déjà
+  calculés par le contrôleur, donc la vue n'a besoin d'aucun helper.
+--}}
+<h1>{{titre}}</h1>
+
+{{!-- Liste des erreurs de validation, s'il y en a --}}
+{{#if erreurs.length}}
+  <ul class="erreurs">{{#each erreurs}}<li>{{this}}</li>{{/each}}</ul>
+{{/if}}
+
+{{!-- name="..." = nom sous lequel la donnée arrive dans req.body --}}
+<form method="POST" action="{{action}}">
+  {{!-- value="{{valeurs.titre}}" remet la saisie dans le champ si le formulaire est réaffiché --}}
+  <label>Titre <input type="text" name="titre" value="{{valeurs.titre}}"></label>
+  <label>Résumé <input type="text" name="resume" value="{{valeurs.resume}}"></label>
+
+  {{!-- Un textarea n'a pas d'attribut value : le texte va entre les balises --}}
+  <label>Contenu <textarea name="contenu" rows="10">{{valeurs.contenu}}</textarea></label>
+
+  <label>Fiabilité
+    <select name="fiabilite">
+      {{#each fiabilites}}
+        <option value="{{valeur}}" {{#if selected}}selected{{/if}}>{{libelle}}</option>
+      {{/each}}
+    </select>
+  </label>
+
+  <label>Sport
+    <select name="sportId">
+      <option value="">-- Choisir un sport --</option>
+      {{#each sports}}
+        <option value="{{id}}" {{#if selected}}selected{{/if}}>{{nom}}</option>
+      {{/each}}
+    </select>
+  </label>
+
+  {{!-- F12 : une case par tag, toutes avec name="tags".
+        Une seule cochée → req.body.tags est une chaîne ; plusieurs → un tableau.
+        Le contrôleur normalise en tableau. --}}
+  <fieldset>
+    <legend>Tags</legend>
+    {{#each tags}}
+      <label><input type="checkbox" name="tags" value="{{id}}" {{#if checked}}checked{{/if}}> {{nom}}</label>
+    {{/each}}
+  </fieldset>
+
+  {{!-- Une case décochée n'envoie rien ; cochée, elle envoie "on" --}}
+  <label><input type="checkbox" name="aLaUne" {{#if valeurs.aLaUne}}checked{{/if}}> À la une</label>
+
+  <button type="submit">Enregistrer</button>
+  <a href="/pages">Annuler</a>
+</form>

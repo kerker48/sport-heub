@@ -7,7 +7,7 @@ import * as helpers from './helpers.js';
 // Import des routes (on les décommentera au fur et à mesure)
 import homeRoutes from './routes/home.js';
 import tagsRoutes from './routes/tags.js';
-// import pagesRoutes from './routes/pages.js';       // Lucas
+import pagesRoutes from './routes/pages.js';       // Lucas
 import athletesRoutes from './routes/athletes.js'; // Ryan
 import sportsRoutes from './routes/sports.js';     // Kerouann
 
@@ -32,7 +32,7 @@ app.set('views', path.join(__dirname, '..', 'views'));
 // Montage des routes
 app.use('/', homeRoutes);
 app.use('/tags', tagsRoutes);
-// app.use('/pages', pagesRoutes);
+app.use('/pages', pagesRoutes);
 app.use('/athletes', athletesRoutes);
 app.use('/sports', sportsRoutes);
 

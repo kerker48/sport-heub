@@ -1,1 +1,30 @@
-{{!-- Liste des pages triée par titre (F2). Responsable : Lucas. --}}
+{{!--
+  Liste de toutes les pages (F2).
+  Données attendues : pages = tableau trié par titre (N3),
+  chaque page contient : id, titre, resume, fiabilite, officielle, sportId, sportNom
+--}}
+<h1>Pages</h1>
+
+<a href="/pages/nouvelle" class="bouton">+ Créer une page</a>
+
+{{!-- length vaut 0 si la liste est vide : {{#if}} considère alors 0 comme faux --}}
+{{#if pages.length}}
+  <ul class="liste-pages">
+    {{!-- #each répète le bloc pour chaque page ; à l'intérieur, {{titre}} = titre de la page en cours --}}
+    {{#each pages}}
+      <li>
+        {{!-- N2 : le titre mène à la page de détail, le sport à la page du sport --}}
+        <a href="/pages/{{id}}">{{titre}}</a>
+        (<a href="/sports/{{sportId}}">{{sportNom}}</a>)
+
+        {{!-- Partials de Shahine : on leur passe les valeurs par nom --}}
+        {{> badge-fiabilite fiabilite=fiabilite}}
+        {{> badge-officielle officielle=officielle}}
+
+        <p>{{resume}}</p>
+      </li>
+    {{/each}}
+  </ul>
+{{else}}
+  <p>Aucune page pour le moment.</p>
+{{/if}}
