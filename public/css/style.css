@@ -259,8 +259,9 @@ ul, ol { padding-left: 1.2rem; }
 .badge-officielle, .badge-officiel { color: var(--cobalt); transform: rotate(-1deg); }
 .badge-une { color: var(--encre); background: var(--maillot); border-color: var(--maillot); transform: none; }
 
-/* ---------- Listes simples (ex. liste des athlètes) ---------- */
-.liste-athletes {
+/* ---------- Listes simples (athlètes, pages) ---------- */
+.liste-athletes,
+.liste-pages {
   list-style: none;
   padding: 0;
   margin-top: 1.5rem;
@@ -268,24 +269,32 @@ ul, ol { padding-left: 1.2rem; }
   border: 1px solid var(--trait);
   border-radius: var(--arrondi);
 }
-.liste-athletes li {
+.liste-athletes li,
+.liste-pages li {
   padding: .85rem 1.2rem;
   border-bottom: 1px solid var(--trait);
 }
-.liste-athletes li:last-child { border-bottom: none; }
-.liste-athletes li > a:first-child { font-weight: 700; }
-.liste-athletes .badge { margin-left: .5rem; }
+.liste-athletes li:last-child,
+.liste-pages li:last-child { border-bottom: none; }
+.liste-athletes li > a:first-child,
+.liste-pages li > a:first-child { font-weight: 700; }
+.liste-athletes .badge,
+.liste-pages .badge { margin-left: .5rem; }
+.liste-pages p { margin: .3rem 0 0; }
 
 /* ---------- Fiche détaillée (athlète, page) ---------- */
-.fiche-athlete {
+.fiche-athlete,
+.fiche-page {
   background: var(--blanc);
   border: 1px solid var(--trait);
   border-radius: var(--arrondi);
   padding: 2rem 1.75rem;
   border-top: 10px solid var(--cobalt);
 }
-.fiche-athlete h1 { margin-bottom: 1rem; }
-.fiche-athlete h2 { font-size: 1.7rem; margin: 1.8rem 0 .6rem; }
+.fiche-athlete h1,
+.fiche-page h1 { margin-bottom: 1rem; }
+.fiche-athlete h2,
+.fiche-page h2 { font-size: 1.7rem; margin: 1.8rem 0 .6rem; }
 .infos {
   list-style: none;
   padding: 0;
@@ -363,5 +372,6 @@ form > a { margin-left: 1rem; }
   .nav-inner { justify-content: center; }
   .nav-logo { font-size: 1.8rem; }
   .container { padding-top: 1.75rem; }
-  .fiche-athlete { padding: 1.5rem 1.1rem; }
+  .fiche-athlete,
+  .fiche-page { padding: 1.5rem 1.1rem; }
 }

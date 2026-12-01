@@ -77,7 +77,7 @@ export const pagesData = [
     tags: ['Matériel', 'Records', 'Insolite'],
     aLaUne: false,
   },
-    // ---------- Basketball (Lucas) ----------
+  // ---------- Basketball (Lucas) ----------
   {
     titre: 'Les règles du basketball',
     resume: 'Les règles essentielles : équipes, durée, points et fautes.',
