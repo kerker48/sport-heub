@@ -77,4 +77,54 @@ export const pagesData = [
     tags: ['Matériel', 'Records', 'Insolite'],
     aLaUne: false,
   },
+    // ---------- Basketball (Lucas) ----------
+  {
+    titre: 'Les règles du basketball',
+    resume: 'Les règles essentielles : équipes, durée, points et fautes.',
+    contenu:
+      "Deux équipes de cinq joueurs s'affrontent sur le terrain. " +
+      "Le but est de marquer en envoyant le ballon dans le panier adverse, situé à 3,05 m du sol. " +
+      "Un panier vaut 2 points, 3 points derrière la ligne à trois points, et 1 point sur un lancer franc. " +
+      "Un joueur ne peut pas marcher avec le ballon : il doit dribbler. " +
+      "En championnat FIBA, un match dure 4 quarts-temps de 10 minutes ; en NBA, 4 quarts-temps de 12 minutes.",
+    sport: 'Basketball',
+    tags: ['Règles'],
+    aLaUne: false,
+  },
+  {
+    titre: 'Histoire du basketball',
+    resume: "De l'invention du jeu en 1891 à la création de la NBA.",
+    contenu:
+      "Le basketball a été inventé en 1891 par James Naismith, professeur d'éducation physique à Springfield, dans le Massachusetts. " +
+      "À l'origine, on lançait le ballon dans des paniers à pêches accrochés à un balcon. " +
+      "La NBA, la ligue professionnelle nord-américaine, est née en 1949 de la fusion de deux ligues rivales. " +
+      "Le basketball est discipline olympique masculine depuis 1936.",
+    sport: 'Basketball',
+    tags: ['Histoire', 'Anecdotes'],
+    aLaUne: false,
+  },
+  {
+    titre: 'Légendes et records du basketball',
+    resume: 'Michael Jordan, Wilt Chamberlain, LeBron James et leurs exploits.',
+    contenu:
+      "Michael Jordan a remporté 6 titres NBA avec les Chicago Bulls, entre 1991 et 1998. " +
+      "Le 2 mars 1962, Wilt Chamberlain a inscrit 100 points lors d'un seul match, un record toujours inégalé en NBA. " +
+      "En février 2023, LeBron James est devenu le meilleur marqueur de l'histoire de la NBA, devant Kareem Abdul-Jabbar.",
+    sport: 'Basketball',
+    tags: ['Légendes', 'Records'],
+    aLaUne: true,
+  },
+  // ---------- Natation (Lucas) ----------
+  {
+    titre: 'Les quatre nages',
+    resume: 'Crawl, dos, brasse et papillon : les nages de la natation sportive.',
+    contenu:
+      "La natation sportive repose sur quatre nages : le crawl (nage libre), le dos crawlé, la brasse et le papillon. " +
+      "Un bassin olympique mesure 50 mètres de long et comporte 8 couloirs de course. " +
+      "La natation fait partie des Jeux olympiques depuis la première édition moderne, en 1896 à Athènes. " +
+      "Michael Phelps détient le record de médailles d'or olympiques avec 23 titres.",
+    sport: 'Natation',
+    tags: ['Règles', 'Records'],
+    aLaUne: false,
+  },
 ];
