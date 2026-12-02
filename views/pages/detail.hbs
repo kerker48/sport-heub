@@ -46,9 +46,9 @@
       </button>
     </form>
 
-    {{!-- Supprimer (F5) : un POST aussi, avec confirmation avant l'envoi --}}
+    {{!-- Supprimer (F5) : un POST aussi, avec la boîte de confirmation du site (data-confirmer) --}}
     <form method="POST" action="/pages/{{page.id}}/supprimer"
-          onsubmit="return confirm('Supprimer cette page ?');">
+          data-confirmer="Supprimer cette page ?">
       <button type="submit" class="bouton-danger">Supprimer</button>
     </form>
   </div>

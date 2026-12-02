@@ -880,15 +880,33 @@ Les fichiers .hbs : du HTML avec des « trous » {{…}} que Handlebars remplit 
 > **À l'oral :** « La case est cochée si l'athlète est déjà à la une. À l'envoi, seule une case cochée est transmise, avec la valeur on. »
 
 ```javascript
-<form method="POST" action="/athletes/{{athlete.id}}/supprimer" onsubmit="return confirm('Supprimer cet athlète ?');">
+<form method="POST" action="/athletes/{{athlete.id}}/supprimer" data-confirmer="Supprimer cet athlète ?">
 ```
 
 | Morceau | Ce que c'est | Pourquoi ici |
 |---|---|---|
 | Formulaire POST | Supprimer modifie la base : jamais par un lien (GET). | Le bouton envoie un POST vers la route `supprimer`. |
-| `onsubmit="return confirm(...)"` | Demande une confirmation dans le navigateur. | Si on clique sur Annuler, `confirm` renvoie `false` et rien n'est envoyé. |
+| `data-confirmer="…"` | Attribut personnalisé (`data-…`) qui contient le message à afficher. | Le script `public/js/confirmation.js` repère ces formulaires et ouvre la boîte de confirmation du site avant l'envoi. |
 
-> **À l'oral :** « Supprimer passe par un petit formulaire en POST. Avant l'envoi, le navigateur demande une confirmation : si l'utilisateur annule, le formulaire n'est pas envoyé. »
+> **À l'oral :** « Supprimer passe par un petit formulaire en POST. L'attribut data-confirmer contient la question à poser : avant l'envoi, notre script ouvre une boîte de confirmation dans le style du site. Si l'utilisateur annule, rien n'est envoyé. »
+
+- *Pourquoi ne pas utiliser `confirm()` ?* `confirm()` ouvre la fenêtre native du navigateur, impossible à mettre en forme en CSS : elle détonnait avec le reste du site.
+
+```javascript
+<dialog id="confirmation" class="boite-confirmation"> … </dialog>
+<script src="/js/confirmation.js" defer></script>
+```
+
+| Morceau | Ce que c'est | Pourquoi ici |
+|---|---|---|
+| `<dialog>` | Élément HTML de boîte de dialogue, caché par défaut. | Partial `confirmation.hbs`, inclus une fois dans le layout : disponible sur toutes les pages. |
+| `showModal()` / `close()` | Ouvre la boîte par-dessus la page (le reste est grisé) / la referme. | La touche Échap la ferme aussi. |
+| `<script … defer>` | Script externe exécuté une fois la page construite (cours « JavaScript et le HTML »). | Le script peut trouver les formulaires et la boîte dans le DOM. |
+
+> **À l'oral :** « La boîte de confirmation est un élément dialog placé dans le layout, donc présent sur toutes les pages. Le script confirmation.js, chargé avec defer, écoute l'envoi des formulaires qui ont data-confirmer : il bloque l'envoi avec preventDefault, affiche le message avec textContent et ouvre la boîte. Supprimer envoie le formulaire, Annuler referme la boîte. »
+
+- *Que fait `event.preventDefault()` ?* Il bloque l'envoi normal du formulaire, le temps que l'utilisateur confirme (comme dans le cours, sur le formulaire de contact).
+- *Pourquoi `textContent` et pas `innerHTML` ?* `textContent` insère du texte simple, sans interpréter de HTML : aucun risque d'injection (le cours le recommande).
 
 ```javascript
 <p>L'adresse <code>{{url}}</code> n'existe pas.</p>

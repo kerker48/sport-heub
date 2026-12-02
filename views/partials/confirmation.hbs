@@ -1,0 +1,13 @@
+{{!--
+  Boîte de confirmation commune (partial inclus dans le layout).
+  Elle est cachée par défaut ; public/js/confirmation.js l'ouvre quand on envoie
+  un formulaire qui a un attribut data-confirmer (ex. le bouton Supprimer).
+--}}
+<dialog id="confirmation" class="boite-confirmation" aria-labelledby="confirmation-titre">
+  <h2 id="confirmation-titre">Confirmation</h2>
+  <p id="confirmation-message"></p>
+  <div class="actions">
+    <button type="button" id="confirmation-valider" class="bouton-danger">Supprimer</button>
+    <button type="button" id="confirmation-annuler" class="bouton-secondaire">Annuler</button>
+  </div>
+</dialog>

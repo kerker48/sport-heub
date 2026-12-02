@@ -76,7 +76,8 @@ Avec Express 5, une erreur dans une fonction `async` part toute seule vers le mi
   - `nav` : la navigation principale ;
   - `carte-page` et `carte-athlete` : la carte cliquable d'un élément dans une liste (N2). Utilisation : `{{> carte-page page=this}}` ;
   - `badge-fiabilite` : affiche « ✔ Vérifié », « ? Non vérifié » ou « ⚠ Fake » ;
-  - `badge-officielle` : affiche « Officiel » si la fiche vient du seed.
+  - `badge-officielle` : affiche « Officiel » si la fiche vient du seed ;
+  - `confirmation` : la boîte « Supprimer ? » dans le style du site, ouverte par `public/js/confirmation.js` pour tout formulaire qui a un attribut `data-confirmer` (elle remplace `confirm()`, dont la fenêtre native ne peut pas être stylée).
 - **Helpers** (`src/helpers.js`), des fonctions utilisables dans les vues :
   - `eq a b` : vrai si a = b, par exemple pour présélectionner un sport. Il compare en texte, car les valeurs venues d'un formulaire sont des chaînes (`"3"`) ;
   - `includes liste valeur` : vrai si la liste contient la valeur, par exemple pour cocher les tags d'une page ;

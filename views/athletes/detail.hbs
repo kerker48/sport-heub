@@ -35,9 +35,9 @@
       </button>
     </form>
 
-    {{!-- Supprimer (F10) : demande une confirmation avant d'envoyer --}}
+    {{!-- Supprimer (F10) : demande une confirmation (boîte du layout, public/js/confirmation.js) --}}
     <form method="POST" action="/athletes/{{athlete.id}}/supprimer"
-          onsubmit="return confirm('Supprimer cet athlète ?');">
+          data-confirmer="Supprimer cet athlète ?">
       <button type="submit" class="bouton-danger">Supprimer</button>
     </form>
   </div>

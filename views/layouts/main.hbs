@@ -4,12 +4,15 @@
   <meta charset="UTF-8">
   <title>{{#if titre}}{{titre}} — {{/if}}Sport"heub"</title>
   <link rel="stylesheet" href="/css/style.css">
+  {{!-- Script externe chargé avec defer : il s'exécute une fois la page construite --}}
+  <script src="/js/confirmation.js" defer></script>
 </head>
 <body>
   {{> nav}}
   <main class="container">
     {{{body}}}
   </main>
+  {{> confirmation}}
   <footer class="footer"><p>Sport"heub" — Projet R1.02</p></footer>
 </body>
 </html>
